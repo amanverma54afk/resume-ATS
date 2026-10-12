@@ -6,6 +6,9 @@
     "backEnd",
     "frontEnd"
   ],
+  "dependencies": {
+    "express": "^4.21.2"
+  },
   "scripts": {
     "build": "npm run build --workspace=resumely-frontend && node scripts/copy-static.mjs"
   }
