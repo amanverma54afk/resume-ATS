@@ -55,7 +55,7 @@ export default function Dashboard({ user, setUser, activeTab, setActiveTab, resu
           <span className="plan-pill">FREE PLAN</span>
         </header>
 
-        <div className="workspace-body">
+        <div className="workspace-body" key={activeTab}>
           {activeTab === 'analyze' ? (
             <Analyzer {...{ resume, setResume, job, setJob, file, setFile, analyze, loading, error, setError }} />
           ) : (

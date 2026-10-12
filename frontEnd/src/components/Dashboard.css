@@ -2,13 +2,17 @@
   min-height: 100vh;
   display: grid;
   grid-template-columns: 250px 1fr;
-  animation: dashboard-enter .35s ease-out both;
+  animation: dashboard-enter .45s cubic-bezier(.2, .75, .25, 1) both;
+  background:
+    radial-gradient(ellipse at 88% 3%, rgba(200, 230, 107, .12), transparent 29%),
+    var(--paper);
 }
 
 .sidebar {
   background: var(--surface);
   border-right: 1px solid var(--line);
   padding: 30px 22px;
+  box-shadow: 8px 0 28px rgba(23, 33, 29, .025);
   display: flex;
   flex-direction: column;
   position: sticky;
@@ -34,9 +38,10 @@
   background: none;
   color: var(--muted);
   padding: 13px 10px;
-  border-radius: 5px;
+  border-radius: 10px;
   margin: 5px 0;
-  font-weight: 600
+  font-weight: 600;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
 }
 
 .sidebar nav button span {
@@ -46,7 +51,7 @@
 }
 
 .sidebar nav button.nav-active {
-  background: var(--paper);
+  background: #edf4e8;
   color: var(--ink)
 }
 
@@ -55,8 +60,9 @@
 }
 
 .sidebar nav button:hover {
-  background: #f5f7f2;
-  color: var(--ink)
+  background: #f0f5ed;
+  color: var(--ink);
+  transform: translateX(2px)
 }
 
 .sidebar-bottom {
@@ -115,6 +121,7 @@
 .workspace-body {
   flex: 1;
   width: 100%;
+  animation: workspace-tab-enter .32s cubic-bezier(.2, .75, .25, 1) both;
 }
 
 .topbar {
@@ -126,7 +133,8 @@
   justify-content: space-between;
   color: var(--muted);
   font-size: 12px;
-  background: var(--surface);
+  background: rgba(255, 255, 255, .88);
+  backdrop-filter: blur(14px);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -148,7 +156,7 @@
   font-weight: 700;
   background: #e9f0e7;
   padding: 7px 10px;
-  border-radius: 3px;
+  border-radius: 999px;
 }
 
 @media(max-width:800px) {
@@ -230,4 +238,9 @@
   to {
     opacity: 1
   }
+}
+
+@keyframes workspace-tab-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }

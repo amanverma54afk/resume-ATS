@@ -172,3 +172,52 @@ textarea:focus {
   line-height: 1.6;
   max-width: 510px
 }
+
+/* Consistent, calm motion and focus feedback throughout the app. */
+:root {
+  --line: #dce5dc;
+  --paper: #f4f7f1;
+  --green: #2f6b52;
+  --coral: #e76f5b;
+  --surface-shadow: 0 12px 36px rgba(29, 54, 39, .055);
+}
+
+button, a, input, textarea, .input-card, .score-card, .breakdown-card, .feedback-card {
+  transition-timing-function: cubic-bezier(.2, .75, .25, 1);
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(47, 107, 82, .28);
+  outline-offset: 3px;
+}
+
+input, textarea {
+  border-radius: 10px;
+  transition: border-color .22s ease, box-shadow .22s ease, background .22s ease;
+}
+
+input:focus, textarea:focus {
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(47, 107, 82, .09);
+}
+
+.primary-button, .analyze-button {
+  border-radius: 10px;
+  box-shadow: 0 5px 14px rgba(180, 78, 62, .16);
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.primary-button:hover:not(:disabled), .analyze-button:hover:not(:disabled) {
+  box-shadow: 0 9px 20px rgba(180, 78, 62, .2);
+}
+
+::selection { background: #dcebcf; color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

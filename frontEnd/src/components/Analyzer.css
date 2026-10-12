@@ -118,10 +118,17 @@
 
 .input-card {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid rgba(220, 229, 220, .9);
+  border-radius: 16px;
   padding: 28px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .02);
+  box-shadow: 0 8px 26px rgba(29, 54, 39, .045);
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+
+.input-card:hover {
+  transform: translateY(-2px);
+  border-color: #cbdacb;
+  box-shadow: 0 14px 34px rgba(29, 54, 39, .075);
 }
 
 .card-top {
@@ -155,14 +162,14 @@
 .dropzone {
   height: 180px;
   border: 1px dashed #bac9ba;
-  border-radius: 6px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   flex-direction: column;
   justify-content: center;
   color: var(--muted);
   position: relative;
-  transition: border-color .2s, background .2s, transform .2s;
+  transition: border-color .24s ease, background .24s ease, transform .24s ease, box-shadow .24s ease;
 }
 
 .dropzone:hover,
@@ -198,9 +205,11 @@
   background: var(--green);
   color: #fff;
   padding: 8px 12px;
-  border-radius: 4px;
+  border-radius: 7px;
   font-size: 12px
 }
+
+.dropzone:hover .browse-button { background: #245a42; }
 
 .upload-icon {
   width: 34px;
@@ -392,6 +401,10 @@
 .analyze-button:hover:not(:disabled) {
   background: #d95f4e;
   transform: translateY(-2px)
+}
+
+.analyze-button:active:not(:disabled), .preset-chip:active, .action-pill-button:active {
+  transform: scale(.98);
 }
 
 .analyze-button:disabled {
