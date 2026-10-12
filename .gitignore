@@ -1,0 +1,13 @@
+node_modules/
+.vercel/
+public/
+backEnd/.env
+backEnd/.env.*
+!backEnd/.env.example
+backEnd/.mongodb-data/
+.local-logs/
+*.log
+mongodb-windows-x86_64-*-signed.msi
+
+# Local Java runtime used only for development
+backEnd/config/oracleJdk-27/

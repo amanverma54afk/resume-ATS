@@ -1,0 +1,12 @@
+{
+  "name": "resume-ats-main",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backEnd",
+    "frontEnd"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=resumely-frontend && node scripts/copy-static.mjs"
+  }
+}

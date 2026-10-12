@@ -1,0 +1,10 @@
+backEnd/.env
+backEnd/.env.*
+backEnd/.mongodb-data/**
+backEnd/node_modules/**
+frontEnd/node_modules/**
+frontEnd/public/*.map
+*.log
+*.msi
+.vscode/**
+.local-logs/**
