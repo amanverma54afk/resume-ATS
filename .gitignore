@@ -1,6 +1,9 @@
 node_modules/
 .vercel/
-public/
+/public/
+/frontEnd/public/app.js
+/frontEnd/public/app.css
+/frontEnd/public/*.map
 backEnd/.env
 backEnd/.env.*
 !backEnd/.env.example
