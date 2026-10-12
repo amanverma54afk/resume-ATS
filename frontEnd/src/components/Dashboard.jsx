@@ -15,7 +15,7 @@ export default function Dashboard({ user, setUser, activeTab, setActiveTab, resu
       <aside className="sidebar">
         <div className="sidebar-top">
           <div className="brand">
-            <span className="brand-mark">R</span> resumely
+            <span className="brand-mark">AV</span> AV resume
           </div>
           <nav>
             <button

@@ -84,6 +84,12 @@ p {
   font: 700 17px 'Space Grotesk'
 }
 
+.brand-mark {
+  font-size: 11px;
+  letter-spacing: -1px;
+  border-radius: 9px;
+}
+
 .eyebrow {
   color: var(--green);
   font-size: 11px;

@@ -76,7 +76,7 @@ export default function Results({ analysis, setActiveTab }) {
   };
 
   const copyReportSummary = () => {
-    const summaryText = `Resumely ATS Analysis Report
+    const summaryText = `AV resume ATS Analysis Report
 ATS Signal Score: ${analysis.score}/100 (${scoreBadge.label})
 Verdict: ${analysis.verdict}
 Summary: ${analysis.summary}

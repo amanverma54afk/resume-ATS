@@ -12,7 +12,7 @@ export default function AuthScreen({ authMode, setAuthMode, name, setName, email
   return (
     <main className="auth-shell">
       <section className="auth-art">
-        <div className="brand"><span className="brand-mark">R</span> resumely</div>
+        <div className="brand"><span className="brand-mark">AV</span> AV resume</div>
         <div className="art-copy">
           <p className="eyebrow">CAREER CLARITY, EDITED</p>
           <h1>Your next role starts with a sharper story.</h1>
@@ -29,7 +29,7 @@ export default function AuthScreen({ authMode, setAuthMode, name, setName, email
 
       <section className="auth-panel">
         <div className="auth-inner">
-          <div className="mobile-brand brand"><span className="brand-mark">R</span> resumely</div>
+          <div className="mobile-brand brand"><span className="brand-mark">AV</span> AV resume</div>
           <div className="auth-heading">
             <p className="eyebrow">WELCOME IN</p>
             <h2>{signup ? 'Build your edge.' : 'Welcome back.'}</h2>
@@ -82,7 +82,7 @@ export default function AuthScreen({ authMode, setAuthMode, name, setName, email
           </form>
 
           <p className="switch-auth">
-            {signup ? 'Already have an account?' : 'New to Resumely?'}{' '}
+            {signup ? 'Already have an account?' : 'New here?'}{' '}
             <button type="button" onClick={toggleAuthMode}>
               {signup ? 'Sign in' : 'Create account'}
             </button>

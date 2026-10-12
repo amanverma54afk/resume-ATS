@@ -49,7 +49,7 @@ export default function Analyzer({
             <em>impossible to miss.</em>
           </h1>
           <p className="intro-copy">
-            Upload your resume and a target job description. Resumely finds the signals that move applications forward.
+            Upload your resume and a target job description. AV resume finds the signals that move applications forward.
           </p>
         </div>
         <div className="step-count">
