@@ -11,6 +11,10 @@ app.get('/', (req, res) => {
   res.sendFile(join(projectRoot, 'public', 'index.html'));
 });
 
+app.get(['/resumely.js', '/resumely.css'], (req, res) => {
+  res.sendFile(join(projectRoot, 'public', req.path.slice(1)));
+});
+
 app.use(api);
 
 export default app;
