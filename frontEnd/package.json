@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently \"npm run dev:bundle\" \"npm run dev:serve\"",
-    "dev:bundle": "esbuild src/index.js --bundle --sourcemap --outfile=public/app.js --loader:.js=jsx --watch",
+    "dev:bundle": "esbuild src/index.js --bundle --sourcemap --outfile=public/resumely.js --loader:.js=jsx --watch",
     "dev:serve": "live-server public --port=3000 --no-browser",
-    "build": "esbuild src/index.js --bundle --minify --outfile=public/app.js --loader:.js=jsx"
+    "build": "esbuild src/index.js --bundle --minify --outfile=public/resumely.js --loader:.js=jsx"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.5.0",

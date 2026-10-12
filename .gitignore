@@ -3,6 +3,8 @@ node_modules/
 /public/
 /frontEnd/public/app.js
 /frontEnd/public/app.css
+/frontEnd/public/resumely.js
+/frontEnd/public/resumely.css
 /frontEnd/public/*.map
 backEnd/.env
 backEnd/.env.*
