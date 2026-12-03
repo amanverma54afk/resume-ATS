@@ -75,6 +75,16 @@ export default function Results({ analysis, setActiveTab }) {
     });
   };
 
+  const copyText = async (value, success) => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(value);
+      showToast(success);
+    } catch {
+      showToast('Could not copy. Please allow clipboard access and try again.');
+    }
+  };
+
   const copyReportSummary = () => {
     const summaryText = `AV resume ATS Analysis Report
 ATS Signal Score: ${analysis.score}/100 (${scoreBadge.label})
@@ -89,19 +99,16 @@ ${improvements.map(i => `• ${i}`).join('\n')}
 
 Keywords: ${matchedKeywords.length} Matched, ${missingKeywords.length} Missing`;
 
-    navigator.clipboard?.writeText(summaryText);
-    showToast('✓ Full report summary copied to clipboard!');
+    copyText(summaryText, '✓ Full report summary copied to clipboard!');
   };
 
   const copyMissingKeywords = () => {
     if (!missingKeywords.length) return;
-    navigator.clipboard?.writeText(missingKeywords.join(', '));
-    showToast(`✓ Copied ${missingKeywords.length} missing keywords!`);
+    copyText(missingKeywords.join(', '), `✓ Copied ${missingKeywords.length} missing keywords!`);
   };
 
   const copyKeyword = kw => {
-    navigator.clipboard?.writeText(kw);
-    showToast(`✓ Copied "${kw}"`);
+    copyText(kw, `✓ Copied "${kw}"`);
   };
 
   const handlePrint = () => {
@@ -121,7 +128,7 @@ Keywords: ${matchedKeywords.length} Matched, ${missingKeywords.length} Missing`;
   return (
     <div className="content results-content">
       {/* Interactive Toast Notification */}
-      {toast && <div className="interactive-toast">{toast}</div>}
+      {toast && <div className="interactive-toast" role="status" aria-live="polite">{toast}</div>}
 
       <div className="results-heading">
         <div className="results-heading-left">

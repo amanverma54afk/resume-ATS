@@ -26,6 +26,8 @@
   display: flex;
   flex-direction: column;
 }
+.brand-home { padding:0; background:transparent; color:inherit; text-align:left; }
+.mobile-menu-toggle { display:none; }
 
 .sidebar nav {
   margin-top: 50px;
@@ -188,8 +190,14 @@
   }
 
   .sidebar-bottom {
-    display: none
+    display: flex;
+    margin-top: 12px;
   }
+  .sidebar-top { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
+  .mobile-menu-toggle { display:block; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:9px 12px; }
+  .sidebar nav { display:none; grid-column:1 / -1; flex-direction:column; margin-top:12px; }
+  .sidebar nav.menu-open { display:flex; }
+  .sidebar nav button { white-space:normal; }
 
   .topbar {
     height: 60px;
@@ -210,6 +218,12 @@
   .sidebar .brand {
     font-size: 19px
   }
+}
+
+@media(max-width:480px) {
+  .sidebar { padding:14px; }
+  .topbar { padding-inline:14px; }
+  .sidebar-bottom > div:nth-child(2) { min-width:0; }
 }
 
 .nav-active {

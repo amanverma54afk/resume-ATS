@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import AuthScreen from './components/AuthScreen.jsx';
 import Dashboard from './components/Dashboard.jsx';
@@ -20,6 +20,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState('analyze');
+  useEffect(() => { if (!user) document.title = `${authMode === 'signup' ? 'Create account' : 'Sign in'} | AV resume`; }, [user, authMode]);
 
   async function handleAuthentication(event) {
     event.preventDefault();

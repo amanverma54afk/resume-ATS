@@ -169,8 +169,15 @@ textarea:focus {
 
 .content {
   max-width: 1080px;
+  min-width: 0;
   margin: 0 auto;
   padding: 70px 5% 50px
+}
+
+img, svg { max-width:100%; height:auto; }
+@media (max-width: 480px) {
+  .content { padding:32px 16px 40px; }
+  .content, .input-card, .score-card, .breakdown-card, .feedback-card { min-width:0; overflow-wrap:anywhere; }
 }
 
 .intro-copy {

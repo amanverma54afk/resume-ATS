@@ -16,6 +16,14 @@ export default function Analyzer({
 }) {
   const [isDragging, setIsDragging] = useState(false);
   const [activePreset, setActivePreset] = useState(null);
+  const selectFile = selected => {
+    if (!selected) return;
+    if (!/\.(pdf|docx|txt)$/i.test(selected.name)) { setError('Choose a PDF, DOCX or TXT file.'); return; }
+    if (selected.size > 4 * 1024 * 1024) { setError('The file must be 4 MB or smaller.'); return; }
+    setFile(selected);
+    setActivePreset(null);
+    setError('');
+  };
 
   const loadPreset = key => {
     const sample = SAMPLES[key];
@@ -106,10 +114,7 @@ export default function Analyzer({
               e.preventDefault();
               setIsDragging(false);
               const droppedFile = e.dataTransfer?.files?.[0];
-              if (droppedFile) {
-                setFile(droppedFile);
-                setError('');
-              }
+              selectFile(droppedFile);
             }}
           >
             <input
@@ -117,10 +122,8 @@ export default function Analyzer({
               accept=".pdf,.docx,.txt"
               onChange={event => {
                 const selected = event.target.files?.[0];
-                if (selected) {
-                  setFile(selected);
-                  setError('');
-                }
+                selectFile(selected);
+                event.target.value = '';
               }}
             />
             <span className="upload-icon">↑</span>
@@ -159,6 +162,7 @@ export default function Analyzer({
           </div>
 
           <textarea
+            aria-label="Resume text"
             value={resume}
             onChange={event => {
               setResume(event.target.value);
@@ -196,6 +200,7 @@ export default function Analyzer({
           </div>
           <p className="field-hint">Add a job description to get a tailored keyword match.</p>
           <textarea
+            aria-label="Job description"
             className="job-text"
             value={job}
             onChange={event => {
@@ -222,7 +227,7 @@ export default function Analyzer({
         </section>
       </div>
 
-      {error && <div className="error form-error">{error}</div>}
+      {error && <div className="error form-error" role="alert">{error}</div>}
 
       {/* Interactive Scanning Progress Overlay */}
       {loading && (

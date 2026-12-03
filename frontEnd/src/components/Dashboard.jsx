@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Analyzer from './Analyzer.jsx';
 import Results from './Results.jsx';
 import './Dashboard.css';
 
 export default function Dashboard({ user, setUser, activeTab, setActiveTab, resume, setResume, job, setJob, file, setFile, analysis, loading, error, setError, analyze }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => { document.title = `${activeTab === 'analyze' ? 'Analyze resume' : 'Latest results'} | AV resume`; }, [activeTab]);
+  const navigate = tab => { setActiveTab(tab); setMenuOpen(false); };
   const signOut = () => {
     localStorage.removeItem('resumely_user');
     localStorage.removeItem('resumely_analysis');
@@ -14,21 +17,24 @@ export default function Dashboard({ user, setUser, activeTab, setActiveTab, resu
     <main className="app-shell">
       <aside className="sidebar">
         <div className="sidebar-top">
-          <div className="brand">
+          <button type="button" className="brand brand-home" onClick={() => navigate('analyze')} aria-label="AV resume home">
             <span className="brand-mark">AV</span> AV resume
-          </div>
-          <nav>
+          </button>
+          <button type="button" className="mobile-menu-toggle" aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'} ☰</button>
+          <nav id="main-navigation" className={menuOpen ? 'menu-open' : ''}>
             <button
               type="button"
               className={activeTab === 'analyze' ? 'nav-active' : ''}
-              onClick={() => setActiveTab('analyze')}
+              onClick={() => navigate('analyze')}
+              aria-current={activeTab === 'analyze' ? 'page' : undefined}
             >
               <span>✦</span> Analyze resume
             </button>
             <button
               type="button"
               className={activeTab === 'results' ? 'nav-active' : ''}
-              onClick={() => setActiveTab('results')}
+              onClick={() => navigate('results')}
+              aria-current={activeTab === 'results' ? 'page' : undefined}
             >
               <span>◒</span> Latest results
             </button>
@@ -41,7 +47,7 @@ export default function Dashboard({ user, setUser, activeTab, setActiveTab, resu
             <strong>{user.name}</strong>
             <small>{user.email}</small>
           </div>
-          <button className="logout" onClick={signOut} title="Sign out" type="button">
+          <button className="logout" onClick={signOut} title="Sign out" aria-label="Sign out" type="button">
             ↗
           </button>
         </div>

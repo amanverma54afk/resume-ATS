@@ -11,8 +11,13 @@ app.get('/', (req, res) => {
   res.sendFile(join(projectRoot, 'public', 'index.html'));
 });
 
-app.get(['/resumely.js', '/resumely.css'], (req, res) => {
+app.get(['/resumely.js', '/resumely.css', '/av-resume.svg'], (req, res) => {
   res.sendFile(join(projectRoot, 'public', req.path.slice(1)));
+});
+
+app.get('*', (req, res, next) => {
+  if (req.path === '/api' || req.path.startsWith('/api/')) return next();
+  res.status(404).sendFile(join(projectRoot, 'public', '404.html'));
 });
 
 app.use(api);

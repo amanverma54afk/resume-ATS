@@ -1,4 +1,5 @@
 .input-card {
+  min-width: 0;
   animation: card-enter .45s ease-out both;
 }
 
@@ -193,7 +194,8 @@
 
 .dropzone strong {
   color: var(--ink);
-  margin: 6px 0 3px
+  margin: 6px 0 3px;
+  max-width:100%; overflow-wrap:anywhere;
 }
 
 .dropzone small {
@@ -299,6 +301,7 @@
   color: var(--muted);
   margin-top: 8px;
   padding: 4px 2px;
+  flex-wrap:wrap; gap:6px; overflow-wrap:anywhere;
 }
 
 .text-success {

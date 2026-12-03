@@ -74,7 +74,7 @@ export default function AuthScreen({ authMode, setAuthMode, name, setName, email
               />
             </label>
 
-            {error && <div className="error">{error}</div>}
+            {error && <div className="error" role="alert">{error}</div>}
 
             <button className="primary-button" type="submit">
               {signup ? 'Create my workspace' : 'Sign in'} <span>→</span>
