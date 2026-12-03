@@ -8,7 +8,7 @@ export function reconcileKeywords(text, jobDescription, keywords) {
   if (!jobDescription.trim()) return { matched: [], missing: [] };
   const terms = [...new Map([...keywords.matched, ...keywords.missing]
     .map(value => [value.trim().toLowerCase(), value.trim()])
-    .filter(([key]) => key)).values()];
+    .filter(([key, value]) => key && findKeyword(jobDescription, value) >= 0)).values()];
   const present = keyword => findKeyword(text, keyword) >= 0;
   return { matched: terms.filter(present), missing: terms.filter(term => !present(term)) };
 }

@@ -87,7 +87,7 @@ export default function Results({ analysis, setActiveTab }) {
 
   const copyReportSummary = () => {
     const summaryText = `AV resume ATS Analysis Report
-ATS Signal Score: ${analysis.score}/100 (${scoreBadge.label})
+${analysis.formatCheck ? 'Checks: resume text and target-role skills' : `AI estimate: ${analysis.score}/100 (${scoreBadge.label})`}
 Verdict: ${analysis.verdict}
 Summary: ${analysis.summary}
 
@@ -136,11 +136,11 @@ Keywords: ${matchedKeywords.length} Matched, ${missingKeywords.length} Missing`;
             <p className="eyebrow">
               ANALYSIS COMPLETE <span className="live-dot"></span>
             </p>
-            <span className={`score-badge ${scoreBadge.class}`}>{scoreBadge.label}</span>
+            {!analysis.formatCheck && <span className={`score-badge ${scoreBadge.class}`}>{scoreBadge.label}</span>}
           </div>
           <h1>Your resume, decoded.</h1>
           <p className="intro-copy">
-            An AI-generated estimate, not a score from an employer's ATS. The model considers contact details, experience, skills and job relevance; it does not use a fixed formula. Results can vary, so check the evidence against your resume.
+            Check readable resume text and the skills identified from your target role. This is not a guarantee of how a specific employer's ATS will read or rank your resume.
           </p>
         </div>
 
@@ -167,7 +167,12 @@ Keywords: ${matchedKeywords.length} Matched, ${missingKeywords.length} Missing`;
         </div>
       </div>
 
-      <div className="score-layout">
+      {analysis.formatCheck && <section className="breakdown-card" style={{marginBottom:20}}>
+        <div className="card-top"><div><span className="card-index">01</span><h2>Resume format check</h2></div></div>
+        <p className="section-hint">{analysis.formatCheck.limitation}</p>
+        <div className="breakdown-list">{analysis.formatCheck.checks.map(check => <div className="bar-row" key={check.label}><div className="bar-row-header"><strong>{check.label}</strong><small>{check.passed ? check.note : 'Not detected automatically. Check the extracted text and heading.'}</small></div><span>{check.passed ? '✓ Found' : 'Review'}</span></div>)}</div>
+      </section>}
+      {!analysis.formatCheck && <div className="score-layout">
         <section className="score-card">
           <div className="score-card-left">
             <div className="score-ring" style={{ '--score': `${(analysis.score || 0) * 3.6}deg`, '--ring-color': getBarColor(analysis.score || 0) }}>
@@ -244,7 +249,7 @@ Keywords: ${matchedKeywords.length} Matched, ${missingKeywords.length} Missing`;
             })}
           </div>
         </section>
-      </div>
+      </div>}
 
       <div className="feedback-grid">
         <section className="feedback-card">
@@ -308,7 +313,7 @@ Keywords: ${matchedKeywords.length} Matched, ${missingKeywords.length} Missing`;
 
         <section className="feedback-card keywords">
           <div className="feedback-card-header">
-            <h3>Keyword match</h3>
+            <h3>Target role skill match</h3>
             <div className="keyword-filter-tabs">
               <button
                 type="button"
@@ -386,9 +391,7 @@ Keywords: ${matchedKeywords.length} Matched, ${missingKeywords.length} Missing`;
                 )}
               </div>
             ) : (
-              <p className="empty-notice">
-                Add a target job description to see tailored keyword matching.
-              </p>
+              <p className="empty-notice">{analysis.hasTargetRole ? 'No matching skill terms were identified automatically. Review the job description manually.' : 'Add a target job description to compare skills.'}</p>
             )}
           </div>
         </section>

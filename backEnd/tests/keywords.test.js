@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { reconcileKeywords } from '../services/keywords.js';
 
 test('matches evidence in the resume regardless of AI classification', () => {
-  const result = reconcileKeywords('Built APIs with PostgreSQL, C++ and React.', 'PostgreSQL and Go', { matched: ['Go'], missing: ['postgresql', 'C++', 'POSTGRESQL', 'React'] });
+  const result = reconcileKeywords('Built APIs with PostgreSQL, C++ and React.', 'PostgreSQL, C++, React and Go', { matched: ['Go'], missing: ['postgresql', 'C++', 'POSTGRESQL', 'React'] });
   assert.deepEqual(result, { matched: ['POSTGRESQL', 'C++', 'React'], missing: ['Go'] });
 });
 test('does not report generic keyword matches without a job description', () => {

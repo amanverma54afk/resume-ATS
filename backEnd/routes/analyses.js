@@ -3,6 +3,7 @@ import Analysis from '../models/Analysis.js';
 import { requireAuth } from '../middleware/auth.js';
 import { cloudinary, cloudinaryConfigured } from '../config/cloudinary.js';
 import { reconcileKeywords, keywordEvidence } from '../services/keywords.js';
+import { checkReadiness } from '../services/readiness.js';
 
 const router = express.Router();
 router.use(requireAuth);
@@ -22,6 +23,8 @@ router.get('/:id', async (req, res, next) => {
     if (output.result?.keywords) {
       output.result.keywords = reconcileKeywords(output.resumeText || '', output.jobDescription || '', output.result.keywords);
       output.result.keywordEvidence = keywordEvidence(output.resumeText || '', output.result.keywords.matched);
+      output.result.formatCheck = checkReadiness(output.resumeText || '');
+      output.result.hasTargetRole = Boolean((output.jobDescription || '').trim());
     }
     res.json({ analysis: output });
   } catch (error) { next(error); }
