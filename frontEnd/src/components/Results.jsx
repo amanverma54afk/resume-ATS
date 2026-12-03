@@ -367,6 +367,7 @@ Keywords: ${matchedKeywords.length} Matched, ${missingKeywords.length} Missing`;
                     style={{ display: keywordFilter === 'missing' ? 'none' : 'inline-block', cursor: 'pointer' }}
                   >
                     {keyword} ✓
+                    {analysis.keywordEvidence?.[keyword] && <small style={{display:'block',whiteSpace:'normal',fontWeight:400,marginTop:4}}>“{analysis.keywordEvidence[keyword]}”</small>}
                   </span>
                 ))}
                 {filteredMissing.map((keyword, index) => (

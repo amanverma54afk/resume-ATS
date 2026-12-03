@@ -2,6 +2,7 @@ import express from 'express';
 import Analysis from '../models/Analysis.js';
 import { requireAuth } from '../middleware/auth.js';
 import { cloudinary, cloudinaryConfigured } from '../config/cloudinary.js';
+import { reconcileKeywords, keywordEvidence } from '../services/keywords.js';
 
 const router = express.Router();
 router.use(requireAuth);
@@ -17,7 +18,12 @@ router.get('/:id', async (req, res, next) => {
   try {
     const analysis = await Analysis.findOne({ _id: req.params.id, user: req.auth.sub }).select('+resumeText');
     if (!analysis) return res.status(404).json({ error: 'Analysis not found.' });
-    res.json({ analysis });
+    const output = analysis.toObject();
+    if (output.result?.keywords) {
+      output.result.keywords = reconcileKeywords(output.resumeText || '', output.jobDescription || '', output.result.keywords);
+      output.result.keywordEvidence = keywordEvidence(output.resumeText || '', output.result.keywords.matched);
+    }
+    res.json({ analysis: output });
   } catch (error) { next(error); }
 });
 
