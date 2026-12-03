@@ -1,6 +1,7 @@
 import express from 'express';
 import Analysis from '../models/Analysis.js';
 import { requireAuth } from '../middleware/auth.js';
+import { cloudinary, cloudinaryConfigured } from '../config/cloudinary.js';
 
 const router = express.Router();
 router.use(requireAuth);
@@ -17,6 +18,20 @@ router.get('/:id', async (req, res, next) => {
     const analysis = await Analysis.findOne({ _id: req.params.id, user: req.auth.sub }).select('+resumeText');
     if (!analysis) return res.status(404).json({ error: 'Analysis not found.' });
     res.json({ analysis });
+  } catch (error) { next(error); }
+});
+
+router.delete('/:id', async (req, res, next) => {
+  try {
+    const analysis = await Analysis.findOne({ _id: req.params.id, user: req.auth.sub });
+    if (!analysis) return res.status(404).json({ error: 'Analysis not found.' });
+    if (analysis.resumeAsset?.publicId) {
+      if (!cloudinaryConfigured) return res.status(503).json({ error: 'File storage is unavailable; deletion was not completed.' });
+      const result = await cloudinary.uploader.destroy(analysis.resumeAsset.publicId, { resource_type: 'raw', type: 'private' });
+      if (!['ok', 'not found'].includes(result.result)) throw new Error('Could not delete stored resume file.');
+    }
+    await analysis.deleteOne();
+    res.json({ deleted: true });
   } catch (error) { next(error); }
 });
 

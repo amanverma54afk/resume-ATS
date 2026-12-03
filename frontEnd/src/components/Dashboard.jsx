@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import Analyzer from './Analyzer.jsx';
 import Results from './Results.jsx';
+import History from './History.jsx';
 import './Dashboard.css';
 
-export default function Dashboard({ user, setUser, activeTab, setActiveTab, resume, setResume, job, setJob, file, setFile, analysis, loading, error, setError, analyze }) {
+export default function Dashboard({ user, setUser, activeTab, setActiveTab, resume, setResume, job, setJob, file, setFile, analysis, loading, error, setError, analyze, preview, parsing, onLoadAnalysis, onClearAnalysis }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  useEffect(() => { document.title = `${activeTab === 'analyze' ? 'Analyze resume' : 'Latest results'} | AV resume`; }, [activeTab]);
+  useEffect(() => { document.title = `${activeTab === 'analyze' ? 'Analyze resume' : activeTab === 'history' ? 'History' : 'Latest results'} | AV resume`; }, [activeTab]);
   const navigate = tab => { setActiveTab(tab); setMenuOpen(false); };
   const signOut = () => {
     localStorage.removeItem('resumely_user');
@@ -38,6 +39,7 @@ export default function Dashboard({ user, setUser, activeTab, setActiveTab, resu
             >
               <span>◒</span> Latest results
             </button>
+            <button type="button" className={activeTab === 'history' ? 'nav-active' : ''} aria-current={activeTab === 'history' ? 'page' : undefined} onClick={() => navigate('history')}><span>◷</span> History</button>
           </nav>
         </div>
 
@@ -56,14 +58,16 @@ export default function Dashboard({ user, setUser, activeTab, setActiveTab, resu
       <section className="workspace">
         <header className="topbar">
           <div>
-            <span className="status-dot"></span> Workspace / {activeTab === 'analyze' ? 'New analysis' : 'Latest report'}
+            <span className="status-dot"></span> Workspace / {activeTab === 'analyze' ? 'New analysis' : activeTab === 'history' ? 'History' : 'Latest report'}
           </div>
           <span className="plan-pill">FREE PLAN</span>
         </header>
 
         <div className="workspace-body" key={activeTab}>
           {activeTab === 'analyze' ? (
-            <Analyzer {...{ resume, setResume, job, setJob, file, setFile, analyze, loading, error, setError }} />
+            <Analyzer {...{ resume, setResume, job, setJob, file, setFile, analyze, loading, error, setError, preview, parsing }} />
+          ) : activeTab === 'history' ? (
+            <History token={user.token} onLoadAnalysis={onLoadAnalysis} onClearAnalysis={onClearAnalysis} />
           ) : (
             <Results {...{ analysis, setActiveTab }} />
           )}

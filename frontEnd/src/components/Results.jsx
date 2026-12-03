@@ -140,7 +140,7 @@ Keywords: ${matchedKeywords.length} Matched, ${missingKeywords.length} Missing`;
           </div>
           <h1>Your resume, decoded.</h1>
           <p className="intro-copy">
-            A practical, ATS-calibrated breakdown of how your application scores against job requirements.
+            An AI-generated estimate, not a score from an employer's ATS. The model considers contact details, experience, skills and job relevance; it does not use a fixed formula. Results can vary, so check the evidence against your resume.
           </p>
         </div>
 
@@ -176,7 +176,7 @@ Keywords: ${matchedKeywords.length} Matched, ${missingKeywords.length} Missing`;
                 <small>/100</small>
               </div>
             </div>
-            <p className="score-label">ATS SIGNAL SCORE</p>
+            <p className="score-label">AI-ESTIMATED SCORE</p>
           </div>
 
           <div className="score-card-right">
@@ -195,7 +195,7 @@ Keywords: ${matchedKeywords.length} Matched, ${missingKeywords.length} Missing`;
                 <i className="stat-icon">✓</i> {sections.length} Sections Evaluated
               </span>
               <span className="quick-stat-item">
-                <i className="stat-icon">✦</i> Standard ATS Parser
+                <i className="stat-icon">✦</i> AI-generated assessment
               </span>
             </div>
           </div>

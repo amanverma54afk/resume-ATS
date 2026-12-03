@@ -13,6 +13,7 @@ export default function Analyzer({
   loading,
   error,
   setError
+  , preview, parsing
 }) {
   const [isDragging, setIsDragging] = useState(false);
   const [activePreset, setActivePreset] = useState(null);
@@ -156,6 +157,8 @@ export default function Analyzer({
               </button>
             )}
           </label>
+          {file && <button type="button" className="text-button" onClick={preview} disabled={parsing}>{parsing ? 'Extracting text…' : 'Preview extracted text'}</button>}
+          {file && <p className="field-hint">Preview replaces the selected file with editable extracted text. Review it before analysis.</p>}
 
           <div className="or">
             <span>or paste text</span>
@@ -240,11 +243,12 @@ export default function Analyzer({
         </div>
       )}
 
+      <p className="field-hint">Your resume and job description are sent to Gemini for analysis and saved with your report. Uploaded files may also be stored. You can delete saved reports in History.</p>
       <div className="analyze-row">
         <span>
           Powered by Gemini intelligence <i>✦</i>
         </span>
-        <button className="analyze-button" onClick={analyze} disabled={loading} type="button">
+        <button className="analyze-button" onClick={analyze} disabled={loading || parsing} type="button">
           {loading ? 'Analyzing...' : 'Analyze my resume'} <span>→</span>
         </button>
       </div>

@@ -47,3 +47,11 @@ export function analyzeResume(token, resume, jobDescription, file) {
   if (file) body.append('resume', file);
   return request('/api/analyze', { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body });
 }
+
+export function parseResume(token, file) {
+  const body = new FormData(); body.append('resume', file);
+  return request('/api/parse-resume', { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body });
+}
+export function listAnalyses(token) { return request('/api/analyses', { headers: { Authorization: `Bearer ${token}` } }); }
+export function getAnalysis(token, id) { return request(`/api/analyses/${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${token}` } }); }
+export function deleteAnalysis(token, id) { return request(`/api/analyses/${encodeURIComponent(id)}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } }); }

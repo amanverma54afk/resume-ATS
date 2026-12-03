@@ -1,19 +1,15 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-function getStoredAnalysis() {
-  try { return JSON.parse(localStorage.getItem('resumely_analysis') || 'null'); }
-  catch { return null; }
-}
+try { localStorage.removeItem('resumely_analysis'); } catch {}
 
 const analysisSlice = createSlice({
   name: 'analysis',
-  initialState: { result: getStoredAnalysis(), status: 'idle', error: '' },
+  initialState: { result: null, status: 'idle', error: '' },
   reducers: {
     analysisStarted: state => { state.status = 'loading'; state.error = ''; },
     analysisSucceeded: (state, action) => {
       state.result = action.payload.analysis;
       state.status = 'succeeded';
-      try { localStorage.setItem('resumely_analysis', JSON.stringify(action.payload.analysis)); } catch {}
     },
     analysisFailed: (state, action) => { state.status = 'failed'; state.error = action.payload; },
     analysisCleared: state => {

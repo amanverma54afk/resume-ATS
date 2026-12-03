@@ -25,7 +25,8 @@ const upload = multer({
   limits: { fileSize: 4 * 1024 * 1024 },
   fileFilter: (req, file, callback) => {
     const allowed = ['application/pdf', 'text/plain', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
-    callback(null, allowed.includes(file.mimetype));
+    if (!allowed.includes(file.mimetype)) { const error = new Error('Choose a PDF, DOCX or TXT file.'); error.status = 415; return callback(error); }
+    callback(null, true);
   }
 });
 app.disable('x-powered-by');
@@ -67,27 +68,32 @@ app.use(express.json({ limit: '2mb' }));
 app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/analyses', analysesRoutes);
 
+async function extractResume(file) {
+  if (!file || !file.size) { const error = new Error('The file is empty. Choose a non-empty resume.'); error.status = 400; throw error; }
+  let text;
+  try {
+    if (file.mimetype === 'application/pdf') text = (await pdfParse(file.buffer)).text;
+    else if (file.mimetype === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') text = (await mammoth.extractRawText({ buffer: file.buffer })).value;
+    else text = file.buffer.toString('utf8');
+  } catch { const error = new Error('Could not read this file. Try exporting a new PDF or DOCX, or paste the text.'); error.status = 400; throw error; }
+  if (!text.trim()) { const error = new Error('No text found. If this PDF is scanned, use a text-based PDF or paste your resume. OCR is not available.'); error.status = 400; throw error; }
+  if (text.length > 30000) { const error = new Error('Resume text exceeds 30,000 characters. Shorten it before analysis.'); error.status = 400; throw error; }
+  return text;
+}
+
+app.post('/api/parse-resume', requireAuth, upload.single('resume'), async (req, res, next) => {
+  try { res.json({ text: await extractResume(req.file) }); } catch (error) { next(error); }
+});
+
 app.post('/api/analyze', requireAuth, upload.single('resume'), async (req, res, next) => {
   try {
     let text = req.body.text || '';
     if (req.file) {
-      const fileBuffer = req.file.buffer;
-      if (req.file.mimetype === 'application/pdf') {
-        try {
-          text = (await pdfParse(fileBuffer)).text;
-        } catch (error) {
-          error.status = 400;
-          error.message = 'We could not read this PDF. Please re-save or print it as a new PDF, then upload it again. You can also upload a DOCX or TXT file.';
-          throw error;
-        }
-      } else if (req.file.mimetype === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
-        text = (await mammoth.extractRawText({ buffer: fileBuffer })).value;
-      } else {
-        text = fileBuffer.toString('utf8');
-      }
+      text = await extractResume(req.file);
       req.resumeFile = { mimeType: req.file.mimetype, size: req.file.size, originalName: req.file.originalname };
     }
-    if (!text.trim()) return res.status(400).json({ error: 'Add resume text or upload a PDF/DOC file first.' });
+    if (typeof text !== 'string' || !text.trim()) return res.status(400).json({ error: 'Add resume text or upload a file first.' });
+    if (text.length > 30000 || typeof (req.body.jobDescription || '') !== 'string' || (req.body.jobDescription || '').length > 12000) return res.status(400).json({ error: 'Resume must be at most 30,000 characters and job description at most 12,000 characters.' });
     const { result: analysis, source } = await analyzeResume(text, req.body.jobDescription || '');
     if (req.file) req.resumeAsset = await uploadResume(req.file);
     if (process.env.MONGO_URI) {
@@ -102,9 +108,9 @@ app.post('/api/analyze', requireAuth, upload.single('resume'), async (req, res, 
 app.use((error, req, res, next) => {
   console.error(`${req.method} ${req.path}:`, error.message);
   if (res.headersSent) return next(error);
-  const status = error.statusCode || error.status || 500;
+  const status = error.code === 'LIMIT_FILE_SIZE' ? 413 : (error.statusCode || error.status || 500);
   const isClientOrServiceError = status < 500 || status === 502 || status === 503 || status === 504;
-  const message = isClientOrServiceError && error.message
+  const message = error.code === 'LIMIT_FILE_SIZE' ? 'The file must be 4 MB or smaller.' : isClientOrServiceError && error.message
     ? error.message
     : 'Something went wrong. Please try again.';
   res.status(status).json({ error: message });

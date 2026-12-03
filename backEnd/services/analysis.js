@@ -1,4 +1,5 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import { reconcileKeywords } from './keywords.js';
 
 function invalidAnalysis() {
   const error = new Error('Gemini returned an invalid ATS analysis.');
@@ -58,7 +59,9 @@ export async function analyzeResume(text, jobDescription = '') {
       const rawText = response.response.text();
       const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
       const result = JSON.parse(cleaned);
-      return { result: validateAnalysis(result), source: 'gemini' };
+      const validated = validateAnalysis(result);
+      validated.keywords = reconcileKeywords(text, jobDescription, validated.keywords);
+      return { result: validated, source: 'gemini' };
     } catch (err) {
       lastError = err;
       const status = Number(err.status || err.statusCode);
